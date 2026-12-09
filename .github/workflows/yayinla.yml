@@ -1,0 +1,41 @@
+# surum.txt değişince: o sürümün kurulum dosyalarını Cloudflare R2'den alır ve GitHub Release olarak yayınlar.
+# Oyun güncellemeleri https://github.com/blackpains/orman-vadisi-guncelleme/releases/latest/download adresinden indirir.
+name: Surum yayinla
+on:
+  push:
+    branches: [main]
+    paths: [surum.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: yayinla, cancel-in-progress: false }
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dosyalari R2'den indir
+        run: |
+          set -euo pipefail
+          V=$(tr -d '[:space:]' < surum.txt)
+          echo "V=$V" >> "$GITHUB_ENV"
+          B=https://pub-d7a32b45da5d4435805562f300763c3c.r2.dev
+          mkdir d && cd d
+          curl -fsSL --retry 3 -o latest.yml "$B/latest.yml"
+          grep -q "^version: $V$" latest.yml || { echo "R2'deki latest.yml $V degil"; cat latest.yml; exit 1; }
+          curl -fsSL --retry 3 -o "OrmanVadisi-Kurulum-$V.exe" "$B/OrmanVadisi-Kurulum-$V.exe"
+          curl -fsSL --retry 3 -o "OrmanVadisi-Kurulum-$V.exe.blockmap" "$B/OrmanVadisi-Kurulum-$V.exe.blockmap"
+          # sha512 dogrulamasi
+          BEK=$(sed -n 's/^sha512: //p' latest.yml)
+          GER=$(openssl dgst -sha512 -binary "OrmanVadisi-Kurulum-$V.exe" | base64 -w0)
+          [ "$BEK" = "$GER" ] || { echo "sha512 uyusmuyor"; exit 1; }
+          cp "OrmanVadisi-Kurulum-$V.exe" OrmanVadisi-Kurulum.exe
+          ls -la
+      - name: Release olustur
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          gh release delete "v$V" --yes --cleanup-tag 2>/dev/null || true
+          cd d
+          gh release create "v$V" --title "Orman Vadisi $V" --notes "Orman Vadisi $V. Yeni oyuncular: OrmanVadisi-Kurulum.exe" --latest \
+            "OrmanVadisi-Kurulum-$V.exe" "OrmanVadisi-Kurulum-$V.exe.blockmap" OrmanVadisi-Kurulum.exe latest.yml
