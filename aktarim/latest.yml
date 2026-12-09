@@ -1,8 +1,8 @@
-version: 0.4.27
+version: 0.4.28
 files:
-  - url: OrmanVadisi-Kurulum.exe
-    sha512: yu/xxzxh0m5dBKXUKpP0M/Lvjwk1/mt2NH7oL6F861vs1qH+OzAsYsSL7G8pBnA0arddPH/VMOcbH51O2wKx8w==
-    size: 190428466
-path: OrmanVadisi-Kurulum.exe
-sha512: yu/xxzxh0m5dBKXUKpP0M/Lvjwk1/mt2NH7oL6F861vs1qH+OzAsYsSL7G8pBnA0arddPH/VMOcbH51O2wKx8w==
-releaseDate: '2026-12-09T18:55:12.583Z'
+  - url: ForestValley-Setup.exe
+    sha512: Zx1MamAl0/8EN5tf/g23c6zdK5N/5JdODMt+PXHIaABXEx3FYmBbCaZ8iohzdDY3kXjVgXQ/Gwib4X47rI7EcA==
+    size: 190426758
+path: ForestValley-Setup.exe
+sha512: Zx1MamAl0/8EN5tf/g23c6zdK5N/5JdODMt+PXHIaABXEx3FYmBbCaZ8iohzdDY3kXjVgXQ/Gwib4X47rI7EcA==
+releaseDate: '2026-12-09T19:08:29.873Z'
