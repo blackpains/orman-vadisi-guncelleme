@@ -1,8 +1,8 @@
-version: 0.4.20
+version: 0.4.21
 files:
   - url: OrmanVadisi-Kurulum.exe
-    sha512: P35bb798WfmkZG0n7qfZptjZ92m12EgFXsGqJK/ZMXf/MdLye57RmkCCEozIVDPYmJe98Sk62/bGsxmgbeft9w==
-    size: 175828595
+    sha512: JGBnmwztxioLdxTvW+hGBrBUlsdfSNKxWqXUXAl1+PCXyDUY6FXohqsYhXZfPV+nE52ZMlFUSG+kI/Yrvdsr3Q==
+    size: 182366324
 path: OrmanVadisi-Kurulum.exe
-sha512: P35bb798WfmkZG0n7qfZptjZ92m12EgFXsGqJK/ZMXf/MdLye57RmkCCEozIVDPYmJe98Sk62/bGsxmgbeft9w==
-releaseDate: '2026-12-09T18:00:36.599Z'
+sha512: JGBnmwztxioLdxTvW+hGBrBUlsdfSNKxWqXUXAl1+PCXyDUY6FXohqsYhXZfPV+nE52ZMlFUSG+kI/Yrvdsr3Q==
+releaseDate: '2026-12-09T18:06:18.349Z'
