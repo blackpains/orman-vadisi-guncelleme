@@ -1,8 +1,8 @@
-version: 0.4.53
+version: 0.4.54
 files:
   - url: ForestValley-Setup.exe
-    sha512: IuFL/EAgrHScpNvA2AqCXaMmLkV+UEDdMF+gRL08UKJYRCb0+lKqCzhql8rwglxTGqXITlkjumvlVmQCp3TQ9g==
-    size: 226515727
+    sha512: g/dtovU63E0l19sZmO8DP7VRCse/jLUvHu55gdoVeBSDokidSIh7aiWwIqiYzkU2MFoJAdm0uMaz2/jo7eWOLQ==
+    size: 226522547
 path: ForestValley-Setup.exe
-sha512: IuFL/EAgrHScpNvA2AqCXaMmLkV+UEDdMF+gRL08UKJYRCb0+lKqCzhql8rwglxTGqXITlkjumvlVmQCp3TQ9g==
-releaseDate: '2026-12-10T09:24:19.435Z'
+sha512: g/dtovU63E0l19sZmO8DP7VRCse/jLUvHu55gdoVeBSDokidSIh7aiWwIqiYzkU2MFoJAdm0uMaz2/jo7eWOLQ==
+releaseDate: '2026-12-10T09:53:30.315Z'
